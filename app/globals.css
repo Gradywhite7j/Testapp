@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #f8fafc; }
+.dark body { background: #020617; }
+.glass { border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.66); backdrop-filter: blur(24px); }
+.dark .glass { background: rgba(15,23,42,.55); border-color: rgba(148,163,184,.16); }
