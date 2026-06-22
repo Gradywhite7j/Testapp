@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brain Sync AI Learning Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] } } } };
+  </script>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; }
+    .glass { border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.66); backdrop-filter: blur(24px); }
+    .dark .glass { background: rgba(15,23,42,.58); border-color: rgba(148,163,184,.18); }
+    .float { animation: float 6s ease-in-out infinite; }
+    .pulse-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+    @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 45px rgba(34,211,238,.22) } 50% { box-shadow: 0 0 90px rgba(217,70,239,.34) } }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-950 transition dark:bg-slate-950 dark:text-white">
+  <main class="space-y-10 p-4 md:p-8">
+    <section class="relative overflow-hidden rounded-[2rem] border border-white/20 bg-slate-950 px-6 py-8 text-white shadow-2xl md:px-10">
+      <div class="absolute -left-28 top-0 h-72 w-72 rounded-full bg-cyan-500/30 blur-3xl"></div>
+      <div class="absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-fuchsia-500/25 blur-3xl"></div>
+      <div class="relative grid gap-8 lg:grid-cols-[.95fr_1.05fr]">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-cyan-100 backdrop-blur">🧠 Brain Sync onboarding</div>
+          <div>
+            <h1 class="text-4xl font-black tracking-tight md:text-6xl">Build your learning avatar.</h1>
+            <p class="mt-4 max-w-xl text-base text-slate-300 md:text-lg">A cinematic quiz that calibrates explanations, tools, pacing, SAT prep, and dashboard widgets to the student behind the screen.</p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="glass rounded-3xl p-4">
+              <span class="text-xs uppercase tracking-[.3em] text-slate-400">Age</span>
+              <input id="age" value="15" type="range" min="8" max="22" class="mt-4 w-full accent-cyan-300" />
+              <strong id="ageValue" class="text-3xl">15</strong>
+            </label>
+            <label class="glass rounded-3xl p-4">
+              <span class="text-xs uppercase tracking-[.3em] text-slate-400">Grade</span>
+              <select id="grade" class="mt-4 w-full rounded-2xl border border-white/10 bg-white/10 p-3 outline-none">
+                <option class="text-slate-950">6th Grade</option><option class="text-slate-950">7th Grade</option><option class="text-slate-950">8th Grade</option><option class="text-slate-950">9th Grade</option><option class="text-slate-950" selected>10th Grade</option><option class="text-slate-950">11th Grade</option><option class="text-slate-950">12th Grade</option><option class="text-slate-950">College</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="styles" class="grid gap-4"></div>
+      </div>
+      <div class="relative mt-8 rounded-[2rem] border border-white/15 bg-white/10 p-5 backdrop-blur-xl pulse-glow">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4"><span id="profileIcon" class="text-4xl">✨</span><div><p class="text-sm text-slate-300">Generated learner DNA</p><h2 id="profile" class="text-2xl font-black">Visual Architect · 15 · 10th Grade</h2></div></div>
+          <button class="rounded-2xl bg-white px-5 py-3 font-bold text-slate-950 shadow-lg transition hover:scale-105">🏆 Sync my brain</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="relative overflow-hidden rounded-[2rem] bg-slate-100 p-4 text-slate-950 dark:bg-slate-950 dark:text-white">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(34,211,238,.25),transparent_30%),radial-gradient(circle_at_80%_40%,rgba(217,70,239,.2),transparent_30%)]"></div>
+      <div class="relative flex min-h-[720px] gap-4">
+        <aside id="sidebar" class="glass hidden w-[246px] shrink-0 rounded-[1.75rem] p-4 transition-all md:block">
+          <button id="collapse" class="mb-8 rounded-2xl bg-slate-950 p-3 text-white dark:bg-white dark:text-slate-950">‹</button>
+          <nav class="space-y-3"><div class="rounded-2xl p-3 hover:bg-white/40 dark:hover:bg-white/10">📊 <span class="nav-label font-semibold">Dashboard</span></div><div class="rounded-2xl p-3 hover:bg-white/40 dark:hover:bg-white/10">🧠 <span class="nav-label font-semibold">Brain Sync</span></div><div class="rounded-2xl p-3 hover:bg-white/40 dark:hover:bg-white/10">📚 <span class="nav-label font-semibold">Courses</span></div><div class="rounded-2xl p-3 hover:bg-white/40 dark:hover:bg-white/10">🎧 <span class="nav-label font-semibold">Audio Lab</span></div></nav>
+        </aside>
+        <section class="flex-1 space-y-5">
+          <header class="glass flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] p-5">
+            <div><p class="text-sm font-semibold text-cyan-500">Welcome back, Maya</p><h2 class="text-3xl font-black tracking-tight">Your adaptive command center</h2></div>
+            <button id="theme" class="rounded-2xl border border-slate-200 bg-white/70 p-3 shadow-sm dark:border-white/10 dark:bg-white/10">☀️</button>
+          </header>
+          <div id="cards" class="grid auto-rows-[190px] gap-4 lg:grid-cols-4"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script>
+    const styles = [
+      ['visual','Visual Architect','✨','from-fuchsia-500 to-cyan-400','I remember best when I can see patterns, diagrams, and color-coded worlds.'],
+      ['auditory','Audio Strategist','🎧','from-amber-400 to-rose-500','Explain it to me like a podcast and I will lock in.'],
+      ['reading','Note Alchemist','✍️','from-emerald-400 to-teal-500','Give me crisp notes, definitions, and written challenges.'],
+      ['kinesthetic','Quest Builder','🎮','from-violet-500 to-indigo-500','Let me drag, build, simulate, and learn by doing.']
+    ];
+    let selected = styles[0];
+    const renderProfile = () => { profileIcon.textContent = selected[2]; profile.textContent = `${selected[1]} · ${age.value} · ${grade.value}`; ageValue.textContent = age.value; };
+    styles.forEach((s) => {
+      const b = document.createElement('button');
+      b.className = 'group rounded-3xl border border-white/10 bg-white/5 p-4 text-left transition hover:-translate-y-1 hover:bg-white/10';
+      b.innerHTML = `<div class="flex items-center gap-4"><div class="rounded-2xl bg-gradient-to-br ${s[3]} p-3 text-2xl shadow-lg">${s[2]}</div><div><h3 class="font-bold">${s[1]}</h3><p class="text-sm text-slate-300">${s[4]}</p></div></div>`;
+      b.onclick = () => { selected = s; renderProfile(); };
+      document.getElementById('styles').appendChild(b);
+    });
+    age.oninput = renderProfile; grade.onchange = renderProfile;
+    const cards = [
+      ['Today’s AI Plan','lg:col-span-2','🧠','3 micro-lessons, 12 flashcards, and one SAT algebra boss battle tuned to visual learning.'],
+      ['Podcast Recap','','🎧','Listen to a 4-minute summary of cellular respiration with analogies for age 15.'],
+      ['Mind Map','lg:row-span-2','🪐','Photosynthesis connects to energy transfer, chlorophyll, and limiting factors.'],
+      ['Upload Course','','📚','Drop a syllabus or PDF. Brain Sync converts it into a mastery path in seconds.'],
+      ['Score Predictor','lg:col-span-2','✨','SAT Math: 690 → predicted 730 after targeted quadratics practice.']
+    ];
+    cards.forEach(c => { const a = document.createElement('article'); a.className = `glass group relative overflow-hidden rounded-[1.75rem] p-5 transition hover:-translate-y-2 ${c[1]}`; a.innerHTML = `<div class="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-cyan-400/25 blur-2xl transition group-hover:bg-fuchsia-400/30"></div><div class="relative flex h-full flex-col justify-between"><div class="flex items-center justify-between"><span class="text-3xl">${c[2]}</span><span class="rounded-full bg-white/60 px-3 py-1 text-xs font-bold dark:bg-white/10">AI tuned</span></div><div><h3 class="text-xl font-black">${c[0]}</h3><p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">${c[3]}</p></div><button class="w-fit rounded-full bg-slate-950 px-4 py-2 text-sm font-bold text-white dark:bg-white dark:text-slate-950">▶ Launch</button></div>`; document.getElementById('cards').appendChild(a); });
+    theme.onclick = () => document.documentElement.classList.toggle('dark');
+    collapse.onclick = () => { const s = document.getElementById('sidebar'); const collapsed = s.classList.toggle('w-[76px]'); s.classList.toggle('w-[246px]', !collapsed); document.querySelectorAll('.nav-label').forEach(n => n.classList.toggle('hidden', collapsed)); };
+  </script>
+</body>
+</html>
