@@ -15,6 +15,14 @@ Then open <http://localhost:3000>.
 
 If port `3000` is busy, Next.js will print the fallback localhost URL in the terminal.
 
-## Why Tailwind is pinned
+## Tailwind/PostCSS fix
 
-This project intentionally pins `tailwindcss` to `3.4.17` because the app uses the Tailwind v3 PostCSS plugin format in `postcss.config.mjs`. Tailwind v4 moved the PostCSS plugin to `@tailwindcss/postcss`, which causes the build error shown when using unpinned `latest` dependencies.
+This project uses Tailwind CSS v4 with the required `@tailwindcss/postcss` package in `postcss.config.mjs`. Tailwind v4 no longer supports using `tailwindcss` directly as the PostCSS plugin, which is what caused the blank page/build error in local dev.
+
+If your local `node_modules` was installed before this fix, run:
+
+```bash
+rm -rf node_modules package-lock.json
+npm install
+npm run dev
+```
